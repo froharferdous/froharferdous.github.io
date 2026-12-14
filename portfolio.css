@@ -1,0 +1,160 @@
+/* MIT-inspired portfolio additions; load after your existing style.css. */
+.project[hidden] {
+    display: none !important
+}
+
+.portfolio-featured {
+    font-size: .75rem;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 700
+}
+
+.portfolio-case-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .2em
+}
+
+.project .overview {
+    margin-top: .75rem
+}
+
+.portfolio-empty-visual {
+    min-height: 130px;
+    background: var(--wash);
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--muted)
+}
+
+.case-page {
+    max-width: 1180px;
+    margin: auto;
+    padding: clamp(1.25rem, 4vw, 3rem)
+}
+
+.case-page h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    margin: .5rem 0 1rem
+}
+
+.case-outcome {
+    font-size: clamp(1.2rem, 3vw, 1.9rem);
+    font-weight: 700;
+    color: var(--blue);
+    margin: 1rem 0
+}
+
+.case-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+    margin-top: 2rem
+}
+
+.case-visuals {
+    display: grid;
+    gap: 1rem
+}
+
+.case-visuals figure {
+    margin: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: .75rem
+}
+
+.case-visuals img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 580px;
+    object-fit: contain;
+    background: #fff
+}
+
+.case-visuals figcaption {
+    font-size: .85rem;
+    color: var(--muted);
+    padding-top: .65rem
+}
+
+.case-copy h2 {
+    font-size: 1.2rem;
+    margin: 1.25rem 0 .5rem
+}
+
+.case-copy p {
+    margin: 0 0 1rem
+}
+
+.case-copy .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    padding: 0;
+    list-style: none
+}
+
+.case-copy .tags li {
+    background: var(--wash);
+    padding: .35rem .5rem;
+    color: var(--ink);
+    font-size: .8rem
+}
+
+.case-source {
+    font-size: .8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 1rem
+}
+
+.case-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem
+}
+
+.case-nav a {
+    color: var(--blue)
+}
+
+.case-page details {
+    margin-top: 1rem
+}
+
+.case-page summary {
+    cursor: pointer;
+    color: var(--blue);
+    font-weight: 700
+}
+
+.case-diagram {
+    width: 100%;
+    height: auto;
+    color: var(--ink)
+}
+
+@media(max-width:780px) {
+    .case-grid {
+        grid-template-columns: 1fr
+    }
+
+    .case-page h1 {
+        font-size: 2rem
+    }
+}
