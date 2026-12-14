@@ -94,8 +94,14 @@ document.querySelectorAll('[data-link]').forEach(link => {
     function readPreference() {
         try {
             const saved = localStorage.getItem(key);
-            return valid.includes(saved) ? saved : 'system';
-        } catch { return 'system'; }
+
+            return valid.includes(saved)
+                ? saved
+                : 'light';
+
+        } catch {
+            return 'light';
+        }
     }
     let preference = readPreference();
     function apply() {

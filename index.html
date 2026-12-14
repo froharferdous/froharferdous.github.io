@@ -25,13 +25,12 @@
   <script>
    (() => {
 
-            let preference = 'system';
+            let preference = 'light';
 
             try {
 
                 preference =
-                    localStorage.getItem('portfolio-theme')
-                    || 'system';
+                    localStorage.getItem('portfolio-theme') || 'light';
 
             } catch {
 
