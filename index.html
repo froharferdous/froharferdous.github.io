@@ -31,7 +31,6 @@
 
     <!-- External stylesheet -->
 
-    <link rel="stylesheet" href="style.css">
 
     <!-- ======================================================
      THEME INITIALISATION
@@ -71,6 +70,51 @@
         })();
     </script>
 
+    <link rel="stylesheet" href="style.css">
+
+
+    <!-- Direct email contact styling: supports light and dark mode -->
+    <style>
+        [hidden] { display: none !important; }
+        .direct-contact {
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+        }
+
+        .direct-contact p {
+            margin: 0 0 .75rem;
+            font-size: .9rem;
+            color: var(--muted);
+        }
+
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            color: var(--blue);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .email-link svg {
+            flex-shrink: 0;
+        }
+
+        .email-link:hover {
+            text-decoration: underline;
+        }
+
+        .contact-divider {
+            margin: 0 0 1.25rem;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+    </style>
 
 </head>
 
@@ -198,12 +242,17 @@
 
                     <div class="social">
 
+                        <a data-link="email" aria-disabled="true">
+                            Email
+                        </a>
+                        
+
                         <a data-link="linkedin" aria-disabled="true">
-                            LinkedIn [pending]
+                            LinkedIn
                         </a>
 
                         <a data-link="github" aria-disabled="true">
-                            GitHub [pending]
+                            GitHub
                         </a>
 
                     </div>
@@ -221,7 +270,7 @@
 
                 <figure class="portrait">
 
-                    <img src="assets/profile-photo.jpeg" alt="Renewable energy / Design for manufacture"
+                    <img src="assets/profile-photo.jpg" alt="Renewable energy / Design for manufacture"
                         class="project-img" loading="lazy">
 
                     <!-- <figcaption>
@@ -1334,8 +1383,6 @@
 
         </section>
 
-        </section>
-
         <!-- ==============================================
              TECHNICAL SKILLS
              ============================================== -->
@@ -1718,6 +1765,28 @@
 
                 <div>
 
+                    <!-- Direct email contact -->
+
+                    <div class="direct-contact">
+                        <p>Prefer to contact me directly?</p>
+
+                        <a class="email-link" href="mailto:frohar.ferdous@outlook.com">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="m2 6 10 7 10-7"/>
+                            </svg>
+                            frohar.ferdous@outlook.com
+                        </a>
+                    </div>
+
+                    <p class="contact-divider">
+                        Alternatively, send me a message below.
+                    </p>
+
                     <!-- Contact form -->
 
                     <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit"
@@ -1835,6 +1904,10 @@
 
                     <div class="contact-links">
 
+                        <a data-link="email" aria-disabled="true">
+                            Email
+                        </a>
+
                         <a data-link="linkedin" aria-disabled="true">
                             LinkedIn
                         </a>
@@ -1871,7 +1944,7 @@
             </span>
 
             <a href="#top">
-                Back to top ↑
+                Back to top
             </a>
 
         </div>
