@@ -26,12 +26,30 @@
   <link href="portfolio.css" rel="stylesheet"/>
   <script defer="" src="script.js">
   </script>
+  <style>
+   /* Stirling engine gallery only. Existing site styles remain unchanged. */
+   .stirling-gallery {
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+       align-items: start;
+   }
+   .stirling-gallery .gallery-wide {
+       grid-column: 1 / -1;
+   }
+   .stirling-gallery a {
+       display: block;
+   }
+   @media (max-width: 520px) {
+       .stirling-gallery {
+           grid-template-columns: minmax(0, 1fr);
+       }
+   }
+  </style>
  </head>
  <body>
   <main class="case-page">
    <nav aria-label="Case study navigation" class="case-nav">
     <a href="index.html#projects">
-      All projects
+     ← All projects
     </a>
     <a href="index.html#contact">
      Frohar Ferdous · Contact
@@ -61,15 +79,36 @@
     119 components · $324.39 team build cost · ~15 s candle-powered test
    </p>
    <div class="case-grid">
-    <div class="case-visuals">
-     <figure>
-      <img alt="A working Stirling engine powered by one candle" src="assets/sterling-engine.png"/>
+    <div class="case-visuals stirling-gallery">
+     <figure class="gallery-wide">
+      <a aria-label="View completed stirling engine prototype with machined supports, piston assembly and flywheel at full size" href="assets/stirling-completed.webp" rel="noopener noreferrer" target="_blank">
+       <img alt="Completed Stirling engine prototype with machined supports, piston assembly and flywheel" fetchpriority="high" src="assets/stirling-completed.webp"/>
+      </a>
      </figure>
      <figure>
-      <img alt="Stirling engine mechanical subsystem illustration" loading="lazy" src="assets/stirling-mechanism.png"/>
+      <a aria-label="View assembled stirling engine viewed from the flywheel side at full size" href="assets/stirling-flywheel.webp" rel="noopener noreferrer" target="_blank">
+       <img alt="Assembled Stirling engine viewed from the flywheel side" loading="lazy" src="assets/stirling-flywheel.webp"/>
+      </a>
      </figure>
      <figure>
-      <img alt="Stirling engine assembly-stage illustration" loading="lazy" src="assets/stirling-assembly.png"/>
+      <a aria-label="View assembled stirling engine viewed from the ross yoke linkage side at full size" href="assets/stirling-linkage.webp" rel="noopener noreferrer" target="_blank">
+       <img alt="Assembled Stirling engine viewed from the Ross yoke linkage side" loading="lazy" src="assets/stirling-linkage.webp"/>
+      </a>
+     </figure>
+     <figure>
+      <a aria-label="View stirling engine design illustration at full size" href="assets/sterling-engine.png" rel="noopener noreferrer" target="_blank">
+       <img alt="Stirling engine design illustration" loading="lazy" src="assets/sterling-engine.png"/>
+      </a>
+     </figure>
+     <figure>
+      <a aria-label="View stirling engine mechanical subsystem illustration at full size" href="assets/stirling-mechanism.png" rel="noopener noreferrer" target="_blank">
+       <img alt="Stirling engine mechanical subsystem illustration" loading="lazy" src="assets/stirling-mechanism.png"/>
+      </a>
+     </figure>
+     <figure class="gallery-wide">
+      <a aria-label="View stirling engine assembly-stage illustration at full size" href="assets/stirling-assembly.png" rel="noopener noreferrer" target="_blank">
+       <img alt="Stirling engine assembly-stage illustration" loading="lazy" src="assets/stirling-assembly.png"/>
+      </a>
      </figure>
     </div>
     <div class="case-copy">
