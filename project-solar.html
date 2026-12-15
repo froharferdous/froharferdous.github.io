@@ -9,7 +9,18 @@
   <meta content="Miniature Solar/Electric Drag Car: 2nd place in the cohort by race completion time" name="description"/>
   <meta content="#f6f5f0" name="theme-color"/>
   <script>
-   try{const p=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+   (() => {
+       let preference = 'light';
+       try {
+           const saved = localStorage.getItem('portfolio-theme');
+           if (['light', 'dark', 'system'].includes(saved)) preference = saved;
+       } catch {
+           // Use light mode when storage is unavailable.
+       }
+       document.documentElement.dataset.theme = preference === 'system'
+           ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+           : preference;
+   })();
   </script>
   <link href="style.css" rel="stylesheet"/>
   <link href="portfolio.css" rel="stylesheet"/>
@@ -49,13 +60,8 @@
    <p class="case-outcome">
     2nd place in the cohort by race completion time
    </p>
-   <div class="case-grid">
-    <div class="case-visuals">
-     <div class="portfolio-empty-visual">
-      Project photographs or original design artefacts have not been supplied for this case study.
-     </div>
-    </div>
-    <div class="case-copy">
+   <div class="case-grid" style="grid-template-columns: minmax(0, 1fr);">
+    <div class="case-copy" style="max-width: 780px;">
      <h2>
       My contribution
      </h2>
@@ -87,7 +93,10 @@
        Engineering decisions and outcomes
       </summary>
       <p>
-       The team placed second by race completion time. Exact race time and number of entrants are unconfirmed.
+       Our team integrated photovoltaic generation, battery storage and propulsion into a compact competition vehicle. I manufactured the custom vehicle shell using 3D printing, contributing to the physical construction and assembly.
+      </p>
+      <p>
+       The completed vehicle placed second in the subject cohort based on race completion time.
       </p>
      </details>
      <a class="portfolio-case-link" href="index.html#projects">

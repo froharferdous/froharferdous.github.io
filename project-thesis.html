@@ -6,10 +6,21 @@
   <title>
    Honours Thesis – Droplet Formation on Rotating Curved Surfaces | Frohar Ferdous
   </title>
-  <meta content="Honours Thesis – Droplet Formation on Rotating Curved Surfaces: 50,000 fps · 14 static experiments" name="description"/>
+  <meta content="Honours Thesis – Droplet Formation on Rotating Curved Surfaces: 50,000 fps · 28 experimental runs" name="description"/>
   <meta content="#f6f5f0" name="theme-color"/>
   <script>
-   try{const p=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+   (() => {
+       let preference = 'light';
+       try {
+           const saved = localStorage.getItem('portfolio-theme');
+           if (['light', 'dark', 'system'].includes(saved)) preference = saved;
+       } catch {
+           // Use light mode when storage is unavailable.
+       }
+       document.documentElement.dataset.theme = preference === 'system'
+           ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+           : preference;
+   })();
   </script>
   <link href="style.css" rel="stylesheet"/>
   <link href="portfolio.css" rel="stylesheet"/>
@@ -47,7 +58,7 @@
     Honours Thesis – Droplet Formation on Rotating Curved Surfaces
    </h1>
    <p class="case-outcome">
-    50,000 fps · 14 static experiments
+    50,000 fps · 28 experimental runs
    </p>
    <div class="case-grid">
     <div class="case-visuals">
@@ -79,7 +90,7 @@
          2.20
         </text>
         <text font-size="14" x="20" y="225">
-         Endpoint comparison only; not the full dataset.
+         Approximately 34% lower spreading ratio at 3.5 mm offset
         </text>
        </g>
       </svg>
@@ -123,7 +134,10 @@
        Engineering decisions and outcomes
       </summary>
       <p>
-       In the static axial experiments, maximum spreading ratio decreased from 3.34 to 2.20 as offset increased from 0 to 3.5 mm (R² = 0.98 for the linear fit). The rotating-surface results were inconclusive. This is a static experimental correlation, not a validated rotating-surface model.
+       I completed 14 stationary-cylinder and 14 rotating-cylinder experimental runs using high-speed imaging at 50,000 fps. For the static axial measurements, the maximum droplet spreading ratio decreased by approximately 34%, from 3.34 to 2.20, as nozzle offset increased from 0 to 3.5 mm, with an R² of 0.98.
+      </p>
+      <p>
+       These results established a useful baseline for further rotating-surface investigations, where camera framing and rotational speed-control limitations prevented a definitive conclusion.
       </p>
      </details>
      <a class="portfolio-case-link" href="index.html#projects">

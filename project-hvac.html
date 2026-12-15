@@ -1,103 +1,134 @@
 <!DOCTYPE html>
 <html lang="en-AU">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>
-   Refrigeration and Air Conditioning (HVAC) | Frohar Ferdous
-  </title>
-  <meta content="Refrigeration and Air Conditioning (HVAC): Shopping centre thermal and ventilation coursework" name="description"/>
-  <meta content="#f6f5f0" name="theme-color"/>
-  <script>
-   try{const p=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
-  </script>
-  <link href="style.css" rel="stylesheet"/>
-  <link href="portfolio.css" rel="stylesheet"/>
-  <script defer="" src="script.js">
-  </script>
- </head>
- <body>
-  <main class="case-page">
-   <nav aria-label="Case study navigation" class="case-nav">
-    <a href="index.html#projects">
-      All projects
-    </a>
-    <a href="index.html#contact">
-     Frohar Ferdous · Contact
-    </a>
-    <label>
-     Appearance
-     <select class="theme-select" id="theme-select">
-      <option value="system">
-       System
-      </option>
-      <option value="light">
-       Light
-      </option>
-      <option value="dark">
-       Dark
-      </option>
-     </select>
-    </label>
-   </nav>
-   <p class="eyebrow">
-    HVAC / Building services
-   </p>
-   <h1>
-    Refrigeration and Air Conditioning (HVAC)
-   </h1>
-   <p class="case-outcome">
-    Shopping centre thermal and ventilation coursework
-   </p>
-   <div class="case-grid">
-    <div class="case-visuals">
-     <div class="portfolio-empty-visual">
-      Project photographs or original design artefacts have not been supplied for this case study.
-     </div>
-    </div>
-    <div class="case-copy">
-     <h2>
-      My contribution
-     </h2>
-     <p>
-      My refrigeration and air-conditioning coursework covered load estimation, ventilation, preliminary duct sizing and equipment selection.
-     </p>
-     <h2>
-      Skills applied
-     </h2>
-     <ul class="tags">
-      <li>
-       HVAC
-      </li>
-      <li>
-       Heat transfer
-      </li>
-      <li>
-       Ventilation
-      </li>
-      <li>
-       Building services
-      </li>
-     </ul>
-     <h2>
-      Objective
-     </h2>
-     <p>
-      Assess building-services requirements for a two-storey shopping centre.
-     </p>
-     <details open="">
-      <summary>
-       Engineering decisions and outcomes
-      </summary>
-      <p>
-       The coursework referenced NCC Section J, AIRAH DA09 and AS 1668.2. This project describes academic coursework scope, not completed design calculations, demonstrated CAMEL proficiency or an installed compliant system.
-      </p>
-     </details>
-     <a class="portfolio-case-link" href="index.html#projects">
-      Return to project collection
-     </a>
-    </div>
-   </div>
-  </main>
- </body>
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>
+        Refrigeration and Air Conditioning (HVAC) | Frohar Ferdous
+    </title>
+    <meta content="Refrigeration and Air Conditioning (HVAC): 85.6 kW estimated cooling · 87.1 kW estimated heating"
+        name="description" />
+    <meta content="#f6f5f0" name="theme-color" />
+    <script>
+        (() => {
+            let preference = 'light';
+            try {
+                const saved = localStorage.getItem('portfolio-theme');
+                if (['light', 'dark', 'system'].includes(saved)) preference = saved;
+            } catch {
+                // Use light mode when storage is unavailable.
+            }
+            document.documentElement.dataset.theme = preference === 'system'
+                ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : preference;
+        })();
+    </script>
+    <link href="style.css" rel="stylesheet" />
+    <link href="portfolio.css" rel="stylesheet" />
+    <script defer="" src="script.js">
+    </script>
+</head>
+
+<body>
+    <main class="case-page">
+        <nav aria-label="Case study navigation" class="case-nav">
+            <a href="index.html#projects">
+                 All projects
+            </a>
+            <a href="index.html#contact">
+                Frohar Ferdous · Contact
+            </a>
+            <label>
+                Appearance
+                <select class="theme-select" id="theme-select">
+                    <option value="system">
+                        System
+                    </option>
+                    <option value="light">
+                        Light
+                    </option>
+                    <option value="dark">
+                        Dark
+                    </option>
+                </select>
+            </label>
+        </nav>
+        <p class="eyebrow">
+            HVAC / Building services
+        </p>
+        <h1>
+            Refrigeration and Air Conditioning (HVAC)
+        </h1>
+        <p class="case-outcome">
+            85.6 kW estimated cooling · 87.1 kW estimated heating
+        </p>
+        <div class="case-grid">
+            <div class="case-visuals">
+                <figure>
+                    <a href="assets/hvac-air-schematic.png" target="_blank" rel="noopener noreferrer"
+                        aria-label="View whole-shopping-centre air distribution schematic at full size">
+                        <img alt="Whole-shopping-centre air distribution schematic" loading="lazy"
+                            src="assets/hvac-air-schematic.png" />
+                    </a>
+                </figure>
+                <figure>
+                    <a href="assets/hvac-duct-layout.png" target="_blank" rel="noopener noreferrer"
+                        aria-label="View supermarket duct layout showing supply, return and ventilation paths, diffusers and critical duct routes at full size">
+                        <img alt="Supermarket duct layout showing supply, return and ventilation paths, diffusers and critical duct routes"
+                            loading="lazy" src="assets/hvac-duct-layout.png" />
+                    </a>
+                </figure>
+            </div>
+            <div class="case-copy">
+                <h2>My contribution</h2>
+                <p>I developed a preliminary HVAC system design for a two-storey shopping centre, undertaking detailed
+                    summer and winter thermal load calculations for the Full Cart Supermarket. I produced conditioned
+                    space maps, calculated ventilation requirements, designed duct layouts and evaluated fan and
+                    air-handling unit requirements.</p>
+                <h2>Skills applied</h2>
+                <ul class="tags">
+                    <li>Heat load estimation</li>
+                    <li>Psychrometrics</li>
+                    <li>Thermal zoning</li>
+                    <li>Duct sizing</li>
+                    <li>Pressure loss analysis</li>
+                    <li>AHU selection</li>
+                    <li>CFD interpretation</li>
+                    <li>AIRAH DA09</li>
+                    <li>NCC Section J</li>
+                    <li>AS 1668</li>
+                </ul>
+                <h2>Objective</h2>
+                <p>Develop an HVAC design that addresses occupant thermal comfort, indoor air quality, energy efficiency
+                    and equipment sizing across a commercial shopping centre containing retail stores, restaurants, a
+                    supermarket, a cinema and other commercial spaces.</p>
+                <details open="">
+                    <summary>Engineering decisions and outcomes</summary>
+                    <h3>Thermal load analysis</h3>
+                    <p>I calculated seasonal heating and cooling requirements by evaluating building fabric, glazing,
+                        partitions, occupancy, lighting, refrigeration equipment and infiltration. My manual
+                        calculations estimated a summer cooling load of 85.6 kW and a winter heating load of 87.1 kW.
+                        The winter estimate was approximately 2.8% below the CAMEL reference result of 89.6 kW.</p>
+                    <h3>Ventilation and air distribution</h3>
+                    <p>I produced conditioned and ventilated space maps across both floors and the roof level,
+                        calculated ventilation requirements for individual spaces and developed a supermarket duct
+                        layout incorporating supply air, return air, ventilation and diffuser distribution.</p>
+                    <h3>Duct design and equipment selection</h3>
+                    <p>I applied equal-friction duct sizing principles and evaluated critical duct paths, fitting losses
+                        and fan static pressure requirements. I assessed air-handling equipment against airflow, thermal
+                        capacity, filtration and acoustic considerations, identifying the Daikin Modular P series as a
+                        candidate solution.</p>
+                    <h3>Energy efficiency and thermal comfort</h3>
+                    <p>I evaluated supplied CFD results to identify areas of elevated temperature and stagnant airflow.
+                        Increasing the modelled airflow reduced air age across much of the supermarket from
+                        approximately five minutes to 2.5 minutes. I recommended improvements to return-air
+                        distribution, roof insulation, solar shading, air sealing and economy-cycle operation.</p>
+                </details>
+                <a class="portfolio-case-link" href="index.html#projects">Return to project collection</a>
+            </div>
+        </div>
+    </main>
+</body>
+
 </html>

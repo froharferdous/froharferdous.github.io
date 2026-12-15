@@ -6,10 +6,21 @@
   <title>
    EnviroBot – Environmental Surveying Robot | Frohar Ferdous
   </title>
-  <meta content="EnviroBot – Environmental Surveying Robot: Terrain navigation · Water sample collection" name="description"/>
+  <meta content="EnviroBot – Environmental Surveying Robot: Successfully completed terrain navigation and water sampling tasks" name="description"/>
   <meta content="#f6f5f0" name="theme-color"/>
   <script>
-   try{const p=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+   (() => {
+       let preference = 'light';
+       try {
+           const saved = localStorage.getItem('portfolio-theme');
+           if (['light', 'dark', 'system'].includes(saved)) preference = saved;
+       } catch {
+           // Use light mode when storage is unavailable.
+       }
+       document.documentElement.dataset.theme = preference === 'system'
+           ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+           : preference;
+   })();
   </script>
   <link href="style.css" rel="stylesheet"/>
   <link href="portfolio.css" rel="stylesheet"/>
@@ -47,7 +58,7 @@
     EnviroBot – Environmental Surveying Robot
    </h1>
    <p class="case-outcome">
-    Terrain navigation · Water sample collection
+    Successfully completed terrain navigation and water sampling tasks
    </p>
    <div class="case-grid">
     <div class="case-visuals">
@@ -93,7 +104,10 @@
        Engineering decisions and outcomes
       </summary>
       <p>
-       Our team successfully completed terrain navigation, water sample collection and analysis tasks.
+       Our three-person team successfully completed terrain navigation, water sample collection and analysis tasks.
+      </p>
+      <p>
+       I refined the mechanical design through CAD, material selection and iterative prototyping, balancing weight and manufacturing constraints with drivetrain, embedded control and sensor integration requirements.
       </p>
      </details>
      <a class="portfolio-case-link" href="index.html#projects">

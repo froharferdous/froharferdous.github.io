@@ -24,35 +24,17 @@
      ====================================================== -->
   <script>
    (() => {
-
-            let preference = 'light';
-
-            try {
-
-                preference =
-                    localStorage.getItem('portfolio-theme') || 'light';
-
-            } catch {
-
-                // Fall back to system preference.
-
-            }
-
-            const systemDark = window.matchMedia(
-                '(prefers-color-scheme: dark)'
-            ).matches;
-
-            const theme =
-                preference === 'light' || preference === 'dark'
-                    ? preference
-                    : systemDark ? 'dark' : 'light';
-
-            document.documentElement.setAttribute(
-                'data-theme',
-                theme
-            );
-
-        })();
+       let preference = 'light';
+       try {
+           const saved = localStorage.getItem('portfolio-theme');
+           if (['light', 'dark', 'system'].includes(saved)) preference = saved;
+       } catch {
+           // Use light mode when storage is unavailable.
+       }
+       document.documentElement.dataset.theme = preference === 'system'
+           ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+           : preference;
+   })();
   </script>
   <link href="style.css" rel="stylesheet"/>
   <!-- Direct email contact styling: supports light and dark mode -->
@@ -274,7 +256,7 @@
          Stirling Engine – Design and Manufacture
         </h3>
         <p class="result">
-         119 components · $324.39 team build cost · Candle-powered operation
+         119 components · $324.39 team build cost · ~15 s candle-powered test
         </p>
         <p class="overview">
          As Design and Integration Coordinator and FEA Specialist in a seven-person team, I was responsible for all engineering drawings and manufacturing coordination.
@@ -307,7 +289,7 @@
          Honours Thesis – Droplet Formation on Rotating Curved Surfaces
         </h3>
         <p class="result">
-         50,000 fps · 14 static experiments
+         50,000 fps · 28 experimental runs
         </p>
         <p class="overview">
          I designed and fabricated a custom ABS jig in SolidWorks, integrated the motorised cylinder, calibrated high-speed imaging and analysed droplet motion using PFV4 and Tracker.
@@ -439,7 +421,7 @@
          ModuMills – Wind Turbine
         </h3>
         <p class="result">
-         $10,000 per-unit design constraint
+         $10,000 cost constraint · ~4.5 kW modelled potential
         </p>
         <p class="overview">
          Developed a modular wind turbine concept for harvesting vehicle-induced airflow. I produced CAD models and renders, led material selection and contributed to aerofoil selection and powertrain calculations.
@@ -472,7 +454,7 @@
          EnviroBot – Environmental Surveying Robot
         </h3>
         <p class="result">
-         Terrain navigation · Water sample collection
+         Successfully completed terrain navigation and water sampling tasks
         </p>
         <p class="overview">
          I co-designed and prototyped a terrain-navigating robot in a three-person team, integrating drivetrain systems, embedded controls and sensors for environmental surveying tasks.
@@ -494,9 +476,6 @@
        </div>
       </article>
       <article class="project" data-category="design energy">
-       <div class="portfolio-empty-visual">
-        3D printing / Prototyping
-       </div>
        <div class="project-body">
         <p class="category">
          Prototyping / Manufacturing
@@ -528,7 +507,7 @@
       </article>
       <article class="project" data-category="design embedded">
        <figure>
-        <img alt="Original HydroPuck Figma interface" class="project-img" loading="lazy" src="assets/hydropuck-render.png" style="object-fit: contain;"/>
+        <img alt="Original HydroPuck Figma interface" class="project-img" loading="lazy" src="assets/hydropuck-app.png" style="object-fit: contain;"/>
        </figure>
        <div class="project-body">
         <p class="category">
@@ -560,36 +539,21 @@
        </div>
       </article>
       <article class="project" data-category="analysis energy">
-       <div class="portfolio-empty-visual">
-        HVAC / Heat transfer
-       </div>
+       <figure>
+        <img alt="Supermarket duct layout showing supply, return and ventilation paths, diffusers and critical duct routes" class="project-img" loading="lazy" src="assets/hvac-duct-layout.png"/>
+       </figure>
        <div class="project-body">
-        <p class="category">
-         HVAC / Building services
-        </p>
-        <h3>
-         Refrigeration and Air Conditioning (HVAC)
-        </h3>
-        <p class="result">
-         Shopping centre thermal and ventilation coursework
-        </p>
-        <p class="overview">
-         My refrigeration and air-conditioning coursework covered load estimation, ventilation, preliminary duct sizing and equipment selection.
-        </p>
+        <p class="category">HVAC / Building services</p>
+        <h3>Refrigeration and Air Conditioning (HVAC)</h3>
+        <p class="result">85.6 kW estimated cooling · 87.1 kW estimated heating</p>
+        <p class="overview">I developed a preliminary HVAC design for a two-storey shopping centre, completing supermarket thermal load calculations, building-wide ventilation assessments, duct layouts, pressure loss calculations and air-handling unit selection.</p>
         <ul class="tags">
-         <li>
-          HVAC
-         </li>
-         <li>
-          Heat transfer
-         </li>
-         <li>
-          Ventilation
-         </li>
+         <li>HVAC design</li>
+         <li>Heat load calculations</li>
+         <li>Duct sizing</li>
+         <li>AHU selection</li>
         </ul>
-        <a class="portfolio-case-link" href="project-hvac.html">
-         Explore case study ↗
-        </a>
+        <a class="portfolio-case-link" href="project-hvac.html">Explore case study ↗</a>
        </div>
       </article>
      </div>

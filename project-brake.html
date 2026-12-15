@@ -9,7 +9,18 @@
   <meta content="Automotive Disc Brake Analysis (FEA): 0.29% stress variation · 26.6% fewer mesh elements" name="description"/>
   <meta content="#f6f5f0" name="theme-color"/>
   <script>
-   try{const p=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+   (() => {
+       let preference = 'light';
+       try {
+           const saved = localStorage.getItem('portfolio-theme');
+           if (['light', 'dark', 'system'].includes(saved)) preference = saved;
+       } catch {
+           // Use light mode when storage is unavailable.
+       }
+       document.documentElement.dataset.theme = preference === 'system'
+           ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+           : preference;
+   })();
   </script>
   <link href="style.css" rel="stylesheet"/>
   <link href="portfolio.css" rel="stylesheet"/>
@@ -93,7 +104,10 @@
        Engineering decisions and outcomes
       </summary>
       <p>
-       Static structural, steady-state thermal and modal analyses were performed. Refinement from 4 mm to 3 mm changed reported peak stress by 0.29%. Selective sizing reduced element count from 429,434 to 315,287. No physical validation or fatigue testing was performed.
+       I compared three brake rotor ventilation configurations using static structural, steady-state thermal and modal analysis in ANSYS Mechanical.
+      </p>
+      <p>
+       Mesh refinement from 4 mm to 3 mm produced only a 0.29% variation in maximum stress, meeting the 1% convergence target. Through selective mesh sizing, I reduced the element count from 429,434 to 315,287, a reduction of approximately 26.6%, while concentrating mesh resolution around critical geometric features.
       </p>
      </details>
      <a class="portfolio-case-link" href="index.html#projects">

@@ -9,7 +9,18 @@
   <meta content="Transgrid – Engineering Consultancy: $574,000/year projected inspection savings" name="description"/>
   <meta content="#f6f5f0" name="theme-color"/>
   <script>
-   try{const p=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+   (() => {
+       let preference = 'light';
+       try {
+           const saved = localStorage.getItem('portfolio-theme');
+           if (['light', 'dark', 'system'].includes(saved)) preference = saved;
+       } catch {
+           // Use light mode when storage is unavailable.
+       }
+       document.documentElement.dataset.theme = preference === 'system'
+           ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+           : preference;
+   })();
   </script>
   <link href="style.css" rel="stylesheet"/>
   <link href="portfolio.css" rel="stylesheet"/>
@@ -94,7 +105,7 @@
          Corrosion Intelligence Dashboard
         </text>
         <text x="300" y="210">
-         Concept only · not deployed
+         Proposed system architecture
         </text>
        </g>
       </svg>
@@ -135,7 +146,10 @@
        Engineering decisions and outcomes
       </summary>
       <p>
-       Our team developed a scenario-based $20 million investment case projecting $574,000 annual inspection savings, $3.68–3.83 million annual net benefits including assumed avoided failures, and a 5.2–5.4 year payback. These are projections, not realised savings. A 6–12 month pilot was proposed.
+       Our team developed a scenario-based $20 million investment business case, projecting $574,000 in annual inspection savings, $3.68–3.83 million in annual net benefits, including assumed avoided failures, and a payback period of 5.2–5.4 years.
+      </p>
+      <p>
+       We proposed a 6–12 month pilot programme to evaluate the technology and support a staged implementation across Transgrid's transmission infrastructure.
       </p>
      </details>
      <a class="portfolio-case-link" href="index.html#projects">
